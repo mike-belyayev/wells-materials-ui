@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>We've moved · Wells Equipment Management</title>
+  <meta name="description" content="Guyana WELLS Logistics equipment lists have moved to Wells Equipment Management." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>" />
+  <style>
+    :root {
+      --accent: #3b82f6;
+      --accent-2: #7dd3fc;
+      --ink: #eaf3ff;
+      --muted: #9fb3c9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #050b1a 0%, #0b1f3a 45%, #1d3f5e 68%, #0a2238 100%);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    /* ---------- scene ---------- */
+    .scene { position: fixed; inset: 0; pointer-events: none; }
+    .scene.front { z-index: 0; } /* boat passes behind the frosted card */
+    .scene svg { width: 100%; height: 100%; display: block; }
+
+    .stars circle { fill: #fff; animation: twinkle 4s ease-in-out infinite; }
+    @keyframes twinkle { 50% { opacity: .2; } }
+
+    .beacon { animation: blink 1.2s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* crane load sways on its wire */
+    .load { transform-box: view-box; transform-origin: 1150px 446px; animation: sway 4.5s ease-in-out infinite alternate; }
+    @keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+
+    /* supply boat steams across, carrying the old app away */
+    .boat-path { animation: sail 30s linear infinite; }
+    @keyframes sail {
+      0%   { transform: translate(-560px, 776px); }
+      100% { transform: translate(1600px, 776px); }
+    }
+    .boat-bob { animation: bob 3s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(5px) rotate(.8deg); } }
+    .flag { transform-box: fill-box; transform-origin: right center; animation: flutter .6s ease-in-out infinite alternate; }
+    @keyframes flutter { to { transform: skewY(4deg) scaleX(.94); } }
+    .gull-wing { transform-box: fill-box; transform-origin: bottom center; animation: flap 1.6s ease-in-out infinite; }
+    @keyframes flap { 50% { transform: scaleY(.55); } }
+    .smoke circle { animation: puff 3s ease-out infinite; opacity: 0; }
+    @keyframes puff { 0% { opacity: .5; transform: translate(0, 0) scale(.6); } 100% { opacity: 0; transform: translate(-40px, -46px) scale(1.6); } }
+
+    .wave { animation: drift 9s linear infinite; }
+    .wave.w2 { animation-duration: 14s; animation-direction: reverse; opacity: .6; }
+    @keyframes drift { to { transform: translateX(-400px); } }
+
+    /* ---------- card ---------- */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(560px, calc(100vw - 32px));
+      padding: 44px 40px 36px;
+      border-radius: 22px;
+      background: rgba(8, 20, 38, .55);
+      border: 1px solid rgba(255, 255, 255, .12);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .08);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      text-align: center;
+      animation: rise .9s cubic-bezier(.2, .8, .2, 1) both;
+      margin-top: -12vh;
+    }
+    @keyframes rise { from { transform: translateY(24px); } }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--accent-2);
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(59, 130, 246, .12); border: 1px solid rgba(125, 211, 252, .35);
+    }
+    .badge::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2);
+      box-shadow: 0 0 0 0 rgba(125, 211, 252, .7); animation: ping 1.8s infinite;
+    }
+    @keyframes ping { 70% { box-shadow: 0 0 0 10px rgba(125, 211, 252, 0); } 100% { box-shadow: 0 0 0 0 rgba(125, 211, 252, 0); } }
+
+    h1 {
+      margin: 22px 0 12px;
+      font-size: clamp(1.9rem, 5vw, 2.6rem);
+      line-height: 1.1;
+      letter-spacing: -.02em;
+    }
+    h1 span {
+      background: linear-gradient(90deg, var(--accent-2), var(--accent) 55%, #a5b4fc);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    p { color: var(--muted); line-height: 1.6; font-size: 1.02rem; }
+    p strong { color: var(--ink); font-weight: 600; }
+
+    .cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-top: 28px; padding: 15px 28px;
+      border-radius: 14px;
+      font-weight: 700; font-size: 1.05rem; text-decoration: none;
+      color: #04142b;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      box-shadow: 0 10px 30px rgba(59, 130, 246, .4);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .cta:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(59, 130, 246, .55); }
+    .cta svg { transition: transform .15s ease; }
+    .cta:hover svg { transform: translateX(4px); }
+
+    .url {
+      display: block; margin-top: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85rem;
+      color: var(--accent-2); text-decoration: none; word-break: break-all;
+    }
+    .url:hover { text-decoration: underline; }
+
+    .note {
+      margin-top: 26px; padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, .1);
+      font-size: .88rem;
+    }
+    .note b { color: var(--accent-2); font-weight: 600; }
+    .note + .note { margin-top: 10px; padding-top: 0; border-top: 0; }
+
+    footer {
+      position: fixed; bottom: 14px; left: 0; right: 0; z-index: 3;
+      text-align: center; font-size: .75rem; color: rgba(234, 243, 255, .45);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before { animation: none !important; }
+      .boat-path { transform: translate(140px, 776px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="moon" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fffbe6" />
+          <stop offset="60%" stop-color="#ffe9a8" />
+          <stop offset="100%" stop-color="#ffe9a8" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#14365a" />
+          <stop offset="100%" stop-color="#04101f" />
+        </linearGradient>
+        <radialGradient id="deckGlow"><stop offset="0%" stop-color="#ffb347" stop-opacity=".35" /><stop offset="100%" stop-color="#ffb347" stop-opacity="0" /></radialGradient>
+      </defs>
+
+      <!-- stars -->
+      <g class="stars">
+        <circle cx="80" cy="60" r="1.4" /><circle cx="210" cy="140" r="1" style="animation-delay:1s" />
+        <circle cx="340" cy="40" r="1.6" style="animation-delay:2s" /><circle cx="470" cy="190" r="1" />
+        <circle cx="560" cy="90" r="1.2" style="animation-delay:.5s" /><circle cx="690" cy="30" r="1" style="animation-delay:3s" />
+        <circle cx="820" cy="150" r="1.5" style="animation-delay:1.5s" /><circle cx="960" cy="70" r="1" />
+        <circle cx="1040" cy="210" r="1.2" style="animation-delay:2.5s" /><circle cx="1180" cy="40" r="1.4" style="animation-delay:.8s" />
+        <circle cx="1300" cy="170" r="1" style="animation-delay:3.4s" /><circle cx="1390" cy="90" r="1.6" />
+        <circle cx="140" cy="260" r="1" style="animation-delay:1.2s" /><circle cx="400" cy="300" r="1.1" style="animation-delay:2.2s" />
+        <circle cx="900" cy="280" r="1" style="animation-delay:.3s" /><circle cx="1250" cy="300" r="1.2" style="animation-delay:1.8s" />
+      </g>
+
+      <!-- moon (left, so the drillship gets the right side) -->
+      <circle cx="230" cy="150" r="110" fill="url(#moon)" opacity=".35" />
+      <circle cx="230" cy="150" r="46" fill="#fff6d6" />
+      <circle cx="215" cy="138" r="8" fill="#efe2b5" /><circle cx="246" cy="168" r="5" fill="#efe2b5" />
+
+      <!-- sea -->
+      <rect x="0" y="640" width="1440" height="260" fill="url(#sea)" />
+      <g fill="#fff6d6" opacity=".35">
+        <rect x="200" y="660" width="60" height="3" rx="1.5" /><rect x="190" y="690" width="80" height="2" rx="1" />
+        <rect x="210" y="720" width="40" height="2" rx="1" /><rect x="180" y="760" width="100" height="2" rx="1" />
+      </g>
+
+      <!-- distant supply boat on the horizon, left -->
+      <g fill="#0e1a2b" opacity=".9">
+        <rect x="40" y="628" width="150" height="12" rx="2" />
+        <rect x="44" y="610" width="34" height="18" />
+        <rect x="90" y="620" width="22" height="8" /><rect x="116" y="620" width="22" height="8" />
+        <circle class="beacon" cx="60" cy="606" r="2.5" fill="#ff3b3b" style="animation-delay:.4s" />
+      </g>
+
+      <!-- ===== drillship, right ===== -->
+      <ellipse cx="1240" cy="652" rx="240" ry="24" fill="url(#deckGlow)" />
+      <!-- hull -->
+      <path d="M1010 596 L1470 596 L1458 646 L1032 646 Z" fill="#132338" />
+      <rect x="1010" y="596" width="460" height="4" fill="#ffb347" opacity=".7" />
+      <!-- accommodation at the bow -->
+      <rect x="1350" y="520" width="100" height="76" fill="#1a2d47" />
+      <rect x="1360" y="500" width="76" height="22" fill="#17283f" />
+      <g fill="#ffd27a">
+        <rect x="1364" y="506" width="10" height="6" /><rect x="1382" y="506" width="10" height="6" /><rect x="1400" y="506" width="10" height="6" /><rect x="1418" y="506" width="10" height="6" />
+        <rect x="1360" y="534" width="8" height="5" /><rect x="1376" y="534" width="8" height="5" /><rect x="1408" y="534" width="8" height="5" /><rect x="1424" y="534" width="8" height="5" />
+        <rect x="1360" y="556" width="8" height="5" /><rect x="1392" y="556" width="8" height="5" /><rect x="1424" y="556" width="8" height="5" />
+      </g>
+      <!-- helideck -->
+      <polygon points="1350,520 1460,520 1478,508 1368,508" fill="#1f3554" />
+      <text x="1414" y="518" font-size="10" font-weight="700" fill="#7dd3fc" text-anchor="middle" font-family="sans-serif">H</text>
+      <!-- derrick -->
+      <rect x="1196" y="570" width="96" height="26" fill="#17283f" />
+      <g stroke="#1d3150" stroke-width="3" fill="none">
+        <path d="M1206 570 L1244 380 L1282 570" />
+        <path d="M1212 530 L1276 530 M1220 490 L1268 490 M1228 450 L1260 450 M1236 414 L1252 414" />
+        <path d="M1212 530 L1268 490 L1228 450 L1252 414 M1276 530 L1220 490 L1260 450 L1236 414" />
+      </g>
+      <circle class="beacon" cx="1244" cy="374" r="4" fill="#ff3b3b" />
+      <!-- containers already landed on deck -->
+      <g>
+        <rect x="1100" y="576" width="44" height="20" rx="1.5" fill="#2f7dd1" />
+        <rect x="1148" y="576" width="44" height="20" rx="1.5" fill="#d9822b" />
+        <rect x="1124" y="556" width="44" height="20" rx="1.5" fill="#2e9e6a" />
+      </g>
+      <!-- deck crane at the stern, lifting the next box aboard -->
+      <rect x="1040" y="540" width="16" height="56" fill="#1a2d47" />
+      <rect x="1032" y="528" width="34" height="16" rx="2" fill="#203858" />
+      <rect x="1050" y="532" width="10" height="6" fill="#ffd27a" />
+      <line x1="1048" y1="532" x2="1150" y2="440" stroke="#1d3150" stroke-width="7" stroke-linecap="round" />
+      <line x1="1048" y1="528" x2="1030" y2="500" stroke="#1d3150" stroke-width="3" />
+      <line x1="1030" y1="500" x2="1150" y2="440" stroke="#1d3150" stroke-width="1.5" />
+      <circle class="beacon" cx="1150" cy="438" r="3" fill="#ff3b3b" style="animation-delay:.3s" />
+      <!-- the load: a container stencilled with the new address -->
+      <g class="load">
+        <line x1="1150" y1="446" x2="1150" y2="492" stroke="#8ea2b7" stroke-width="1.5" />
+        <line x1="1150" y1="492" x2="1124" y2="502" stroke="#8ea2b7" stroke-width="1" />
+        <line x1="1150" y1="492" x2="1176" y2="502" stroke="#8ea2b7" stroke-width="1" />
+        <rect x="1112" y="502" width="76" height="26" rx="2" fill="#e0a526" />
+        <g stroke="#000" stroke-opacity=".18"><line x1="1124" y1="505" x2="1124" y2="525" /><line x1="1176" y1="505" x2="1176" y2="525" /></g>
+        <text x="1150" y="520" font-size="11" font-weight="800" fill="#2a1a00" text-anchor="middle" font-family="sans-serif" letter-spacing=".5">NEW APP →</text>
+      </g>
+
+      <!-- waves -->
+      <g fill="none" stroke="#2c5a86" stroke-width="2" stroke-linecap="round">
+        <path class="wave" d="M0 700 q50 -10 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" />
+        <path class="wave w2" d="M-400 760 q50 -8 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" />
+        <path class="wave" style="animation-duration:12s" d="M0 830 q50 -12 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="scene front" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <!-- supply boat moving the old app's contents out -->
+      <g class="boat-path">
+        <g class="boat-bob">
+          <!-- wake -->
+          <g stroke="#cfe3f5" stroke-width="2" stroke-linecap="round" opacity=".35">
+            <line x1="-70" y1="72" x2="-10" y2="72" /><line x1="-110" y1="80" x2="-30" y2="80" /><line x1="-60" y1="88" x2="0" y2="88" />
+          </g>
+          <!-- MOVING DAY flag on a stern pole -->
+          <line x1="22" y1="-34" x2="22" y2="40" stroke="#8ea2b7" stroke-width="3" />
+          <g class="flag">
+            <path d="M-92 -34 L20 -34 L20 -6 L-92 -6 L-80 -20 Z" fill="#e0a526" />
+            <text x="-32" y="-15" font-size="11" font-weight="800" fill="#2a1a00" text-anchor="middle" font-family="sans-serif" letter-spacing=".6">MOVING DAY</text>
+          </g>
+          <!-- hull -->
+          <path d="M10 40 L380 40 L440 4 L428 78 L30 78 Z" fill="#c2412d" />
+          <path d="M18 62 L432 62 L428 78 L30 78 Z" fill="#7a2418" />
+          <rect x="10" y="40" width="370" height="4" fill="#e8eef5" opacity=".8" />
+          <!-- crash rail at the stern -->
+          <g stroke="#e8eef5" stroke-width="2" opacity=".7"><line x1="30" y1="40" x2="30" y2="26" /><line x1="50" y1="40" x2="50" y2="26" /><line x1="70" y1="40" x2="70" y2="26" /><line x1="30" y1="26" x2="70" y2="26" /></g>
+          <!-- containers, stencilled with what's being moved -->
+          <g font-family="sans-serif" font-size="11" font-weight="800" text-anchor="middle" fill="#ffffff" letter-spacing=".5">
+            <rect x="84" y="16" width="72" height="24" rx="2" fill="#d9822b" /><text x="120" y="32">WELLS</text>
+            <rect x="160" y="16" width="72" height="24" rx="2" fill="#2f7dd1" /><text x="196" y="32">PHASES</text>
+            <rect x="236" y="16" width="72" height="24" rx="2" fill="#2e9e6a" /><text x="272" y="32">ITEMS</text>
+            <rect x="122" y="-8" width="72" height="24" rx="2" fill="#7c5cc4" /><text x="158" y="8">UI</text>
+            <rect x="198" y="-8" width="72" height="24" rx="2" fill="#16a3a3" /><text x="234" y="8">API</text>
+          </g>
+          <!-- stowaway seagull riding on the API box -->
+          <g transform="translate(246 -8)">
+            <ellipse cx="0" cy="-7" rx="9" ry="6" fill="#f4f7fb" />
+            <circle cx="8" cy="-12" r="4.5" fill="#f4f7fb" />
+            <path d="M12 -12 L18 -10 L12 -9 Z" fill="#f2b33d" />
+            <circle cx="9.5" cy="-13" r="1" fill="#0b1220" />
+            <path class="gull-wing" d="M-4 -9 Q-12 -22 -18 -16 Q-12 -10 -4 -7 Z" fill="#c9d6e3" />
+            <line x1="-2" y1="-1" x2="-2" y2="0" stroke="#f2b33d" stroke-width="1.5" /><line x1="2" y1="-1" x2="2" y2="0" stroke="#f2b33d" stroke-width="1.5" />
+          </g>
+          <!-- bridge at the bow -->
+          <rect x="316" y="-24" width="70" height="64" fill="#e8eef5" />
+          <rect x="322" y="-48" width="58" height="26" fill="#dfe7ef" />
+          <g fill="#7fd3ff" opacity=".9">
+            <rect x="326" y="-42" width="11" height="9" rx="1" /><rect x="340" y="-42" width="11" height="9" rx="1" /><rect x="354" y="-42" width="11" height="9" rx="1" /><rect x="368" y="-42" width="9" height="9" rx="1" />
+          </g>
+          <g fill="#ffd27a"><rect x="324" y="-8" width="8" height="6" /><rect x="340" y="-8" width="8" height="6" /><rect x="356" y="-8" width="8" height="6" /><rect x="372" y="-8" width="8" height="6" /></g>
+          <!-- funnel + smoke -->
+          <rect x="334" y="-66" width="16" height="18" fill="#c2412d" />
+          <g class="smoke" fill="#9fb3c9">
+            <circle cx="340" cy="-72" r="7" /><circle cx="340" cy="-72" r="7" style="animation-delay:1s" /><circle cx="340" cy="-72" r="7" style="animation-delay:2s" />
+          </g>
+          <!-- mast -->
+          <line x1="366" y1="-48" x2="366" y2="-74" stroke="#8ea2b7" stroke-width="3" />
+          <circle class="beacon" cx="366" cy="-77" r="3" fill="#ff3b3b" style="animation-delay:.6s" />
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <main class="card">
+    <span class="badge">We've moved</span>
+    <h1>Crane your neck over to <span>Wells&nbsp;Equipment Management</span></h1>
+    <p>
+      This web page has been <strong>migrated to a new home</strong>.
+      Please use the link below from now on, and log in with your
+      <strong>existing username and password</strong>.
+    </p>
+
+    <a class="cta" href="https://wells-equipment-management.vercel.app/">
+      Open Wells Equipment Management
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+    </a>
+    <a class="url" href="https://wells-equipment-management.vercel.app/">https://wells-equipment-management.vercel.app/</a>
+
+    <p class="note">We packed every well, phase and item into containers and shipped them over. <b>Nothing fell overboard</b> &mdash; we counted.</p>
+    <p class="note">Tip: <b>update your bookmark</b> so you land on the new app every time.</p>
+  </main>
+
+  <footer>Guyana WELLS Logistics · Wells Equipment Management</footer>
+</body>
+</html>
